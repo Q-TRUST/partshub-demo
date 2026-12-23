@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PartsHub – Prototype</title>
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f6f7fb;--card:#fff;--red:#e11d48;--red2:#be123c;--navy:#0b1220;--ok:#16a34a;--amb:#d97706;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,"Cairo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#cbd5e1;font-size:13px;padding:7px 0}
+.top .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:22px;cursor:pointer;letter-spacing:-.5px}
+.logo i{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--red),#7f1d1d);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.search{flex:1;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.search input{flex:1;border:0;background:none;padding:11px 14px;outline:0;min-width:0}
+.search button{background:var(--red);color:#fff;padding:0 18px;font-weight:700}
+.ib{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;position:relative;white-space:nowrap}
+.ib b{position:absolute;top:-7px;inset-inline-end:-7px;background:var(--red);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center}
+nav.cats{border-top:1px solid var(--line);overflow-x:auto}
+nav.cats .wrap{display:flex;gap:6px;padding:8px 20px}
+nav.cats a{padding:7px 14px;border-radius:20px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;color:#334155}
+nav.cats a:hover{background:var(--bg);color:var(--red)}
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#7f1d1d 0,transparent 60%),linear-gradient(135deg,#0b1220,#1e293b);color:#fff;padding:54px 0 90px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:44px;line-height:1.2;font-weight:800;margin-bottom:14px}
+.hero h1 span{color:#fb7185}
+.hero p{color:#cbd5e1;font-size:17px;max-width:520px;margin-bottom:22px}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:13px 26px;border-radius:12px;font-weight:700;transition:.2s}
+.btn:hover{background:var(--red2);transform:translateY(-1px)}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.w{width:100%;text-align:center}
+.trust{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap;font-size:14px;color:#cbd5e1}
+.hero svg{width:100%;max-height:300px;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.finder{background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(15,23,42,.18);margin:-52px auto 0;position:relative;z-index:5;padding:20px;display:grid;grid-template-columns:auto 1fr 1fr 1fr auto;gap:12px;align-items:end}
+.finder h3{font-size:16px;max-width:150px}
+.fld label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px;font-weight:600}
+.fld select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sec{padding:44px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+.sh h2{font-size:26px;font-weight:800}
+.sh a{color:var(--red);font-weight:700;cursor:pointer;font-size:14px}
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.brand{border-radius:var(--r);padding:26px;color:#fff;cursor:pointer;position:relative;overflow:hidden;min-height:130px;transition:.2s}
+.brand:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.brand h3{font-size:28px;letter-spacing:1px}
+.brand small{opacity:.85}
+.brand em{position:absolute;inset-inline-end:14px;bottom:-14px;font-size:90px;opacity:.15;font-style:normal;font-weight:900}
+.cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 8px;text-align:center;cursor:pointer;transition:.2s;font-weight:700;font-size:14px}
+.cat:hover{border-color:var(--red);transform:translateY(-3px)}
+.cat svg{width:44px;height:44px;margin-bottom:6px;color:var(--red)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.pc:hover{box-shadow:0 12px 28px rgba(15,23,42,.12);transform:translateY(-3px)}
+.pimg{background:linear-gradient(135deg,#f1f5f9,#e2e8f0);aspect-ratio:4/3;display:grid;place-items:center;position:relative;color:#475569}
+.pimg svg{width:46%}
+.tag{position:absolute;top:10px;inset-inline-start:10px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--navy);color:#fff}
+.tag.oem{background:var(--red)}
+.pb{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pb .br{font-size:12px;color:var(--mut)}
+.pb h4{font-size:15px;line-height:1.35}
+.pr{font-weight:800;font-size:18px;margin-top:auto}
+.pr s{font-size:13px;color:var(--mut);font-weight:400;margin-inline-start:6px}
+.st{font-size:12px;font-weight:700}.st.in{color:var(--ok)}.st.lo{color:var(--amb)}
+.fit{font-size:12px;font-weight:700;color:var(--ok)}.fit.no{color:var(--red)}
+.add{background:var(--navy);color:#fff;padding:10px;border-radius:10px;font-weight:700;margin-top:8px}
+.add:hover{background:var(--red)}
+.band{background:#fff;border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px;margin-top:44px}
+.band div{text-align:center;font-weight:700;font-size:14px}.band small{display:block;color:var(--mut);font-weight:400}
+.promo{background:linear-gradient(120deg,var(--red),#7f1d1d);color:#fff;border-radius:20px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.promo h3{font-size:26px}
+.lay{display:grid;grid-template-columns:260px 1fr;gap:22px;padding-top:24px}
+.fil{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;height:fit-content;position:sticky;top:130px}
+.fil h4{margin:14px 0 8px;font-size:14px}.fil h4:first-child{margin-top:0}
+.fil label{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0;cursor:pointer}
+.fil input[type=checkbox]{accent-color:var(--red);width:16px;height:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.bar select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.crumb{font-size:13px;color:var(--mut);padding:16px 0 0}.crumb a{cursor:pointer;color:var(--red)}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:20px 0}
+.pd .pimg{border-radius:20px;aspect-ratio:1;border:1px solid var(--line)}
+.pd .pimg svg{width:55%}
+.pd h1{font-size:30px;line-height:1.25;margin:6px 0}
+.big{font-size:34px;font-weight:800;margin:10px 0}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qty{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.qty button{background:#fff;width:34px;height:36px;font-size:18px}.qty span{min-width:34px;text-align:center;line-height:36px;font-weight:700}
+table.sp{width:100%;border-collapse:collapse;font-size:14px}table.sp td{padding:9px 0;border-bottom:1px solid var(--line)}table.sp td:first-child{color:var(--mut);width:42%}
+.cl{display:grid;grid-template-columns:1fr 340px;gap:22px;padding:22px 0}
+.item{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.item .pimg{width:84px;border-radius:10px;aspect-ratio:1;flex:none}.item .pimg svg{width:55%}
+.sum{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;height:fit-content;position:sticky;top:130px}
+.sum .l{display:flex;justify-content:space-between;padding:7px 0;font-size:15px}.sum .t{font-weight:800;font-size:20px;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.frm .full{grid-column:1/-1}
+.frm input,.frm select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;cursor:pointer;background:#fff}
+.opt.on{border-color:var(--red);background:#fff1f2}
+.steps{display:flex;gap:6px;margin:22px 0;flex-wrap:wrap}
+.steps div{flex:1;min-width:120px;text-align:center;padding:10px 6px;border-bottom:4px solid var(--line);font-size:13px;font-weight:700;color:var(--mut)}
+.steps div.d{border-color:var(--red);color:var(--ink)}
+.empty{text-align:center;padding:60px 0;color:var(--mut)}
+.ok{text-align:center;padding:50px 20px}.ok i{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:#dcfce7;color:var(--ok);font-size:40px;margin:0 auto 14px;font-style:normal}
+footer{background:var(--navy);color:#94a3b8;margin-top:60px;padding:40px 0 20px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}footer h5{color:#fff;margin-bottom:10px}footer p{padding:3px 0}
+.note{text-align:center;padding:16px 0 0;font-size:12px;color:#64748b}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:12px;z-index:99;opacity:0;pointer-events:none;transition:.3s}
+.toast.s{opacity:1}
+.mnav{display:none}
+@media(max-width:900px){
+.hero .wrap,.pd,.cl,.lay{grid-template-columns:1fr}.hero h1{font-size:30px}.hero svg{display:none}
+.finder{grid-template-columns:1fr 1fr;margin-inline:12px}.finder h3{grid-column:1/-1;max-width:none}.finder .btn{grid-column:1/-1}
+.brands{grid-template-columns:1fr}.cgrid{grid-template-columns:repeat(3,1fr)}.pgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+.band{grid-template-columns:repeat(2,1fr)}footer .wrap{grid-template-columns:1fr 1fr}
+.fil{position:static}.sum{position:static}.hd{flex-wrap:wrap;gap:10px}.search{order:5;flex-basis:100%}.top{display:none}
+.mnav{display:flex;position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);z-index:40;justify-content:space-around;padding:8px 0}
+.mnav a{font-size:12px;font-weight:700;text-align:center;cursor:pointer;color:#475569}.mnav a b{display:block;font-size:20px}
+body{padding-bottom:62px}.item{flex-wrap:wrap}.frm{grid-template-columns:1fr}.promo h3{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="tb1"></span><span id="tb2"></span></div></div>
+<header>
+ <div class="wrap hd">
+  <div class="logo" onclick="go('home')"><i>⚙</i><span>PartsHub</span></div>
+  <div class="search"><input id="q" placeholder="" onkeydown="if(event.key==='Enter')doSearch()"><button onclick="doSearch()" id="sb"></button></div>
+  <button class="ib" onclick="toggleLang()" id="lg"></button>
+  <button class="ib" onclick="go('track')" id="tk"></button>
+  <button class="ib" onclick="go('cart')"><span id="ct"></span><b id="cc">0</b></button>
+ </div>
+ <nav class="cats"><div class="wrap" id="nav"></div></nav>
+</header>
+<main id="app"></main>
+<footer><div class="wrap" id="ft"></div><div class="note" id="fn"></div></footer>
+<div class="mnav" id="mn"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const L={
+ar:{dir:'rtl',tb1:'🚚 شحن لكل المحافظات خلال 24–72 ساعة',tb2:'📞 خدمة العملاء: 0100 000 0000',search:'ابحث برقم القطعة أو الاسم…',go:'بحث',lang:'English',track:'تتبع الطلب',cart:'السلة',
+h1a:'قطع غيار',h1b:'أصلية ومضمونة',h1c:'لسيارتك',hp:'كيا · هيونداي · نيسان صيني — اختر سيارتك واعرف القطع المناسبة بدقة، مع شحن سريع وضمان استرجاع.',shop:'تسوّق الآن',
+t1:'✔ ضمان 12 شهر',t2:'✔ إرجاع خلال 14 يوم',t3:'✔ دفع عند الاستلام',
+fh:'ابحث عن قطعة تناسب سيارتك',make:'الماركة',model:'الموديل',year:'السنة',sel:'اختر',find:'ابحث',
+brands:'تسوّق حسب الماركة',cats:'الأقسام',feat:'الأكثر مبيعًا',all:'عرض الكل',
+b1:'شحن سريع',b1s:'لكل المحافظات',b2:'قطع مضمونة',b2s:'أصلي OEM وبديل معتمد',b3:'دفع آمن',b3s:'كارت · محفظة · كاش',b4:'دعم فني',b4s:'تأكد من التوافق قبل الشراء',
+promo:'خصم 15% على طقم الفرامل الكامل',promos:'استخدم الكود BRAKE15 عند الدفع',
+home:'الرئيسية',filters:'تصفية',brand:'الماركة',type:'النوع',price:'السعر',onlyfit:'يناسب سيارتي فقط',instock:'متوفر فقط',oem:'أصلي OEM',aft:'بديل (Aftermarket)',
+sort:'ترتيب',s1:'الأكثر مبيعًا',s2:'السعر: الأقل',s3:'السعر: الأعلى',res:'نتيجة',none:'لا توجد نتائج',
+addc:'أضف للسلة',added:'تمت الإضافة للسلة ✔',instk:'متوفر',low:'كمية محدودة',
+fits:'✔ يناسب سيارتك',nofit:'✖ لا يناسب سيارتك المختارة',chk:'اختر سيارتك للتأكد من التوافق',
+spec:'المواصفات',partno:'رقم القطعة',cond:'النوع',warr:'الضمان',m12:'12 شهر',comp:'السيارات المتوافقة',buy:'اشترِ الآن',
+cart_t:'سلة التسوق',empty:'السلة فارغة',back:'متابعة التسوق',sub:'المجموع الفرعي',ship:'الشحن',free:'مجاني',tot:'الإجمالي',co:'إتمام الطلب',cur:'ج.م',rm:'حذف',
+c_t:'بيانات الشحن والدفع',name:'الاسم الكامل',phone:'رقم الموبايل',gov:'المحافظة',addr:'العنوان بالتفصيل',pay:'طريقة الدفع',p1:'الدفع عند الاستلام',p2:'كارت بنكي',p3:'محفظة إلكترونية',place:'تأكيد الطلب',
+s_cart:'السلة',s_ship:'الشحن',s_pay:'الدفع',s_done:'تم',
+ok_t:'تم استلام طلبك بنجاح!',ok_s:'رقم الطلب',ok_b:'تتبع طلبك',
+tr_t:'تتبع الطلب',tr_in:'أدخل رقم الطلب',tr_go:'تتبع',tr1:'تم استلام الطلب',tr2:'جاري التجهيز',tr3:'تم الشحن',tr4:'خرج للتسليم',tr5:'تم التسليم',
+f1:'متجر متخصص في قطع غيار كيا وهيونداي ونيسان الصيني. جودة مضمونة وتوافق مؤكد.',f2:'روابط',f3:'خدمة العملاء',f4:'تابعنا',
+fn:'نموذج تصميم أولي (Prototype) — البيانات والصور للتوضيح فقط.',
+cl:{brk:'الفرامل',flt:'الفلاتر',eng:'المحرك',sus:'العفشة',elc:'الكهرباء',bod:'الهيكل'}},
+en:{dir:'ltr',tb1:'🚚 Nationwide delivery in 24–72 hours',tb2:'📞 Support: 0100 000 0000',search:'Search by part number or name…',go:'Search',lang:'العربية',track:'Track order',cart:'Cart',
+h1a:'Genuine & trusted',h1b:'spare parts',h1c:'for your car',hp:'Kia · Hyundai · Chinese-made Nissan — pick your vehicle and see exactly what fits, with fast delivery and easy returns.',shop:'Shop now',
+t1:'✔ 12-month warranty',t2:'✔ 14-day returns',t3:'✔ Cash on delivery',
+fh:'Find parts that fit your car',make:'Make',model:'Model',year:'Year',sel:'Select',find:'Find parts',
+brands:'Shop by brand',cats:'Categories',feat:'Best sellers',all:'View all',
+b1:'Fast shipping',b1s:'To all governorates',b2:'Quality parts',b2s:'OEM & certified aftermarket',b3:'Secure payment',b3s:'Card · wallet · cash',b4:'Expert support',b4s:'Confirm fitment before you buy',
+promo:'15% off the full brake kit',promos:'Use code BRAKE15 at checkout',
+home:'Home',filters:'Filters',brand:'Brand',type:'Type',price:'Price',onlyfit:'Fits my vehicle only',instock:'In stock only',oem:'OEM genuine',aft:'Aftermarket',
+sort:'Sort',s1:'Best selling',s2:'Price: low to high',s3:'Price: high to low',res:'results',none:'No results',
+addc:'Add to cart',added:'Added to cart ✔',instk:'In stock',low:'Low stock',
+fits:'✔ Fits your vehicle',nofit:'✖ Does not fit your selected vehicle',chk:'Select your vehicle to check fitment',
+spec:'Specifications',partno:'Part number',cond:'Type',warr:'Warranty',m12:'12 months',comp:'Compatible vehicles',buy:'Buy now',
+cart_t:'Shopping cart',empty:'Your cart is empty',back:'Continue shopping',sub:'Subtotal',ship:'Shipping',free:'Free',tot:'Total',co:'Checkout',cur:'EGP',rm:'Remove',
+c_t:'Shipping & payment',name:'Full name',phone:'Mobile number',gov:'Governorate',addr:'Full address',pay:'Payment method',p1:'Cash on delivery',p2:'Bank card',p3:'E-wallet',place:'Place order',
+s_cart:'Cart',s_ship:'Shipping',s_pay:'Payment',s_done:'Done',
+ok_t:'Your order has been placed!',ok_s:'Order number',ok_b:'Track your order',
+tr_t:'Track your order',tr_in:'Enter order number',tr_go:'Track',tr1:'Order received',tr2:'Preparing',tr3:'Shipped',tr4:'Out for delivery',tr5:'Delivered',
+f1:'A specialist store for Kia, Hyundai and Chinese-made Nissan spare parts. Quality assured, fitment confirmed.',f2:'Links',f3:'Support',f4:'Follow us',
+fn:'Design prototype — data and images are illustrative only.',
+cl:{brk:'Brakes',flt:'Filters',eng:'Engine',sus:'Suspension',elc:'Electrical',bod:'Body'}}};
+const MK={kia:{n:'Kia',c:'linear-gradient(135deg,#be123c,#7f1d1d)',m:{Cerato:[2014,2024],Sportage:[2012,2024],Picanto:[2012,2024],Rio:[2013,2023]}},
+hyundai:{n:'Hyundai',c:'linear-gradient(135deg,#1d4ed8,#1e3a8a)',m:{Elantra:[2012,2024],Tucson:[2013,2024],Accent:[2012,2022],'i10':[2014,2022]}},
+nissan:{n:'Nissan (China)',c:'linear-gradient(135deg,#0f766e,#134e4a)',m:{Sunny:[2012,2024],Sentra:[2014,2024],Qashqai:[2015,2024],'X-Trail':[2015,2024]}}};
+const IC={brk:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="9"/><circle cx="32" cy="12" r="2.5"/><circle cx="32" cy="52" r="2.5"/><circle cx="12" cy="32" r="2.5"/><circle cx="52" cy="32" r="2.5"/><path d="M48 14a26 26 0 0 1 4 8" stroke-width="5"/></svg>',
+flt:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="14" width="36" height="40" rx="6"/><path d="M14 22h36M22 22v32M30 22v32M38 22v32M46 22v32"/><rect x="20" y="8" width="24" height="6" rx="2"/></svg>',
+eng:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="26" width="36" height="22" rx="4"/><path d="M20 26v-8h10v8M38 26v-8h8v8M8 34h6M50 34h6M24 48v6h16v-6"/><circle cx="32" cy="37" r="5"/></svg>',
+sus:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M32 6v10M32 48v10"/><path d="M22 16h20l-6 6 6 6-6 6 6 6H22l6-6-6-6 6-6z"/><circle cx="32" cy="6" r="2"/><circle cx="32" cy="58" r="2"/></svg>',
+elc:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="22" width="44" height="28" rx="4"/><path d="M20 22v-6h8v6M36 22v-6h8v6M20 36h8M24 32v8M38 36h8"/></svg>',
+bod:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 40l6-14c2-4 5-6 9-6h22c4 0 7 2 9 6l6 14v8H6z"/><circle cx="18" cy="48" r="5" fill="#fff"/><circle cx="46" cy="48" r="5" fill="#fff"/><path d="M16 26h32"/></svg>'};
+const P=[
+{id:1,c:'brk',b:'kia',ar:'طقم تيل فرامل أمامي',en:'Front brake pad set',pn:'58101-2YA00',t:'oem',p:1450,o:1750,s:24,fit:['kia:Cerato','kia:Rio','hyundai:Elantra'],r:4.8},
+{id:2,c:'brk',b:'hyundai',ar:'دسك فرامل أمامي (زوج)',en:'Front brake disc (pair)',pn:'51712-3X000',t:'aft',p:2200,s:12,fit:['hyundai:Elantra','hyundai:Tucson','kia:Sportage'],r:4.6},
+{id:3,c:'flt',b:'kia',ar:'فلتر زيت أصلي',en:'Genuine oil filter',pn:'26300-35503',t:'oem',p:180,o:220,s:140,fit:['kia:Cerato','kia:Picanto','hyundai:Accent','hyundai:Elantra','kia:Rio'],r:4.9},
+{id:4,c:'flt',b:'nissan',ar:'فلتر هواء نيسان صيني',en:'Air filter – Nissan (CN)',pn:'16546-4BA0A',t:'aft',p:260,s:60,fit:['nissan:Sunny','nissan:Sentra','nissan:Qashqai'],r:4.5},
+{id:5,c:'eng',b:'hyundai',ar:'طقم بوجيهات إيريديوم (4)',en:'Iridium spark plugs (set of 4)',pn:'18846-11051',t:'oem',p:980,s:7,fit:['hyundai:Accent','hyundai:Elantra','kia:Rio','kia:Cerato'],r:4.7},
+{id:6,c:'eng',b:'nissan',ar:'سير كاتينة + طقم',en:'Timing belt kit',pn:'13028-ED500',t:'aft',p:1650,o:1900,s:15,fit:['nissan:Sunny','nissan:Sentra'],r:4.4},
+{id:7,c:'sus',b:'kia',ar:'مساعد أمامي (قطعة)',en:'Front shock absorber',pn:'54661-1M000',t:'aft',p:1320,s:18,fit:['kia:Cerato','kia:Rio','kia:Sportage'],r:4.5},
+{id:8,c:'sus',b:'hyundai',ar:'كاوتش مقص سفلي',en:'Lower control arm bushing',pn:'54551-2H000',t:'oem',p:420,s:32,fit:['hyundai:Elantra','hyundai:Tucson'],r:4.6},
+{id:9,c:'sus',b:'nissan',ar:'طقم مقصات + عمود',en:'Control arm & link kit',pn:'54500-EN000',t:'aft',p:2650,s:5,fit:['nissan:Sunny','nissan:Qashqai','nissan:X-Trail'],r:4.3},
+{id:10,c:'elc',b:'kia',ar:'دينامو شحن',en:'Alternator',pn:'37300-2B000',t:'oem',p:5400,o:6100,s:4,fit:['kia:Sportage','hyundai:Tucson'],r:4.7},
+{id:11,c:'elc',b:'hyundai',ar:'بطارية 70 أمبير',en:'Battery 70Ah',pn:'37110-3S100',t:'aft',p:2350,s:30,fit:['hyundai:Accent','hyundai:Elantra','kia:Cerato','kia:Picanto','nissan:Sunny'],r:4.8},
+{id:12,c:'bod',b:'nissan',ar:'مرآة جانبية يمين',en:'Side mirror – right',pn:'96301-4BA1A',t:'aft',p:850,s:9,fit:['nissan:Sunny','nissan:Sentra'],r:4.2},
+{id:13,c:'bod',b:'kia',ar:'كشاف أمامي يسار',en:'Headlight – left',pn:'92101-1M000',t:'aft',p:3200,s:6,fit:['kia:Cerato'],r:4.4},
+{id:14,c:'flt',b:'hyundai',ar:'فلتر مكيف كربون',en:'Cabin carbon filter',pn:'97133-2E210',t:'aft',p:240,s:80,fit:['hyundai:Tucson','hyundai:Elantra','kia:Sportage'],r:4.6}];
+const GOV={ar:['القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','المنوفية'],en:['Cairo','Giza','Alexandria','Dakahlia','Sharqia','Monufia']};
+let lang='ar',view='home',arg=null,veh={make:'',model:'',year:''},cart=JSON.parse(localStorage.getItem('ph_c')||'[]'),F={cat:'',brand:'',oem:false,aft:false,fit:false,stk:false,sort:1,q:''},qty=1,payM=1,lastOrder='PH-48291';
+const t=k=>L[lang][k];const $=id=>document.getElementById(id);
+const nm=p=>p[lang];const money=n=>n.toLocaleString(lang==='ar'?'ar-EG':'en-US')+' '+t('cur');
+const vk=()=>veh.make&&veh.model?veh.make+':'+veh.model:'';
+const fits=p=>!vk()?null:p.fit.includes(vk());
+function go(v,a){view=v;arg=a||null;if(v==='list'&&a!==undefined&&a!=='keep'){F.cat=a.cat||'';F.brand=a.brand||'';if(a.q!==undefined)F.q=a.q}if(v==='product')qty=1;render();scrollTo({top:0,behavior:'smooth'})}
+function toggleLang(){lang=lang==='ar'?'en':'ar';render()}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),1700)}
+function save(){localStorage.setItem('ph_c',JSON.stringify(cart))}
+function addCart(id,n){const c=cart.find(x=>x.id===id);c?c.n+=n||1:cart.push({id,n:n||1});save();render(true);toast(t('added'))}
+function doSearch(){go('list',{cat:'',brand:'',q:$('q').value})}
+function card(p){const f=fits(p);return `<div class="pc" onclick="go('product',${p.id})"><div class="pimg"><span class="tag ${p.t==='oem'?'oem':''}">${p.t==='oem'?'OEM':t('aft')}</span>${IC[p.c]}</div><div class="pb"><div class="br">${MK[p.b].n} · ${p.pn}</div><h4>${nm(p)}</h4>${f===null?'':`<div class="fit ${f?'':'no'}">${f?t('fits'):t('nofit')}</div>`}<div class="st ${p.s<8?'lo':'in'}">${p.s<8?t('low'):t('instk')}</div><div class="pr">${money(p.p)}${p.o?`<s>${money(p.o)}</s>`:''}</div><button class="add" onclick="event.stopPropagation();addCart(${p.id})">${t('addc')}</button></div></div>`}
+function finder(){const ms=veh.make?Object.keys(MK[veh.make].m):[];let ys=[];if(veh.make&&veh.model){const [a,b]=MK[veh.make].m[veh.model];for(let y=b;y>=a;y--)ys.push(y)}
+return `<div class="wrap"><div class="finder"><h3>🔎 ${t('fh')}</h3>
+<div class="fld"><label>${t('make')}</label><select onchange="veh={make:this.value,model:'',year:''};render()"><option value="">${t('sel')}</option>${Object.keys(MK).map(k=>`<option value="${k}" ${veh.make===k?'selected':''}>${MK[k].n}</option>`).join('')}</select></div>
+<div class="fld"><label>${t('model')}</label><select ${ms.length?'':'disabled'} onchange="veh.model=this.value;veh.year='';render()"><option value="">${t('sel')}</option>${ms.map(m=>`<option ${veh.model===m?'selected':''}>${m}</option>`).join('')}</select></div>
+<div class="fld"><label>${t('year')}</label><select ${ys.length?'':'disabled'} onchange="veh.year=this.value;render()"><option value="">${t('sel')}</option>${ys.map(y=>`<option ${veh.year==y?'selected':''}>${y}</option>`).join('')}</select></div>
+<button class="btn" onclick="go('list',{cat:'',brand:'${veh.make}'});F.fit=true;render()">${t('find')}</button></div></div>`}
+function vHome(){return `<section class="hero"><div class="wrap"><div><h1>${t('h1a')} <span>${t('h1b')}</span><br>${t('h1c')}</h1><p>${t('hp')}</p><a class="btn" onclick="go('list',{cat:'',brand:''})">${t('shop')}</a><div class="trust"><span>${t('t1')}</span><span>${t('t2')}</span><span>${t('t3')}</span></div></div>
+<svg viewBox="0 0 400 240" fill="none"><ellipse cx="200" cy="215" rx="150" ry="10" fill="#000" opacity=".3"/><path d="M40 160l22-52c8-18 22-28 42-28h134c18 0 32 8 44 24l36 40c8 4 12 12 12 22v14H40z" fill="#fb7185" opacity=".95"/><path d="M96 96h92v44H76zM200 96h58l30 44H200z" fill="#0f172a" opacity=".55"/><circle cx="108" cy="178" r="28" fill="#0b1220"/><circle cx="108" cy="178" r="12" fill="#94a3b8"/><circle cx="296" cy="178" r="28" fill="#0b1220"/><circle cx="296" cy="178" r="12" fill="#94a3b8"/></svg></div></section>${finder()}
+<div class="wrap"><section class="sec"><div class="sh"><h2>${t('brands')}</h2></div><div class="brands">${Object.keys(MK).map(k=>`<div class="brand" style="background:${MK[k].c}" onclick="go('list',{cat:'',brand:'${k}'})"><h3>${MK[k].n}</h3><small>${Object.keys(MK[k].m).join(' · ')}</small><em>${MK[k].n[0]}</em></div>`).join('')}</div></section>
+<section class="sec"><div class="sh"><h2>${t('cats')}</h2></div><div class="cgrid">${Object.keys(IC).map(k=>`<div class="cat" onclick="go('list',{cat:'${k}',brand:''})">${IC[k]}<div>${t('cl')[k]}</div></div>`).join('')}</div></section>
+<section class="sec"><div class="sh"><h2>${t('feat')}</h2><a onclick="go('list',{cat:'',brand:''})">${t('all')} ›</a></div><div class="pgrid">${P.slice(0,8).map(card).join('')}</div></section>
+<section class="sec"><div class="promo"><div><h3>🔥 ${t('promo')}</h3><p>${t('promos')}</p></div><a class="btn g" onclick="go('list',{cat:'brk',brand:''})">${t('shop')}</a></div></section>
+<div class="band"><div>🚚 ${t('b1')}<small>${t('b1s')}</small></div><div>🛡 ${t('b2')}<small>${t('b2s')}</small></div><div>🔒 ${t('b3')}<small>${t('b3s')}</small></div><div>💬 ${t('b4')}<small>${t('b4s')}</small></div></div></div>`}
+function filt(){let r=P.filter(p=>(!F.cat||p.c===F.cat)&&(!F.brand||p.b===F.brand)&&!(F.oem&&!F.aft&&p.t!=='oem')&&!(F.aft&&!F.oem&&p.t!=='aft')&&(!F.stk||p.s>0)&&(!F.fit||!vk()||fits(p))&&(!F.q||(nm(p)+p.pn+MK[p.b].n).toLowerCase().includes(F.q.toLowerCase())));
+if(F.sort==2)r.sort((a,b)=>a.p-b.p);if(F.sort==3)r.sort((a,b)=>b.p-a.p);return r}
+function vList(){const r=filt();return `${finder()}<div class="wrap"><div class="crumb"><a onclick="go('home')">${t('home')}</a> › ${F.cat?t('cl')[F.cat]:(F.brand?MK[F.brand].n:t('all'))}</div><div class="lay"><aside class="fil"><h4>${t('cats')}</h4>${Object.keys(IC).map(k=>`<label><input type="checkbox" ${F.cat===k?'checked':''} onchange="F.cat=this.checked?'${k}':'';render()">${t('cl')[k]}</label>`).join('')}
+<h4>${t('brand')}</h4>${Object.keys(MK).map(k=>`<label><input type="checkbox" ${F.brand===k?'checked':''} onchange="F.brand=this.checked?'${k}':'';render()">${MK[k].n}</label>`).join('')}
+<h4>${t('type')}</h4><label><input type="checkbox" ${F.oem?'checked':''} onchange="F.oem=this.checked;render()">${t('oem')}</label><label><input type="checkbox" ${F.aft?'checked':''} onchange="F.aft=this.checked;render()">${t('aft')}</label>
+<h4>${t('filters')}</h4><label><input type="checkbox" ${F.fit?'checked':''} onchange="F.fit=this.checked;render()">${t('onlyfit')}</label><label><input type="checkbox" ${F.stk?'checked':''} onchange="F.stk=this.checked;render()">${t('instock')}</label></aside>
+<div><div class="bar"><b>${r.length} ${t('res')}</b><select onchange="F.sort=this.value;render()"><option value="1">${t('s1')}</option><option value="2" ${F.sort==2?'selected':''}>${t('s2')}</option><option value="3" ${F.sort==3?'selected':''}>${t('s3')}</option></select></div>
+${r.length?`<div class="pgrid" style="grid-template-columns:repeat(3,1fr)">${r.map(card).join('')}</div>`:`<div class="empty">${t('none')}</div>`}</div></div></div>`}
+function vProduct(){const p=P.find(x=>x.id===arg),f=fits(p);return `<div class="wrap"><div class="crumb"><a onclick="go('home')">${t('home')}</a> › <a onclick="go('list',{cat:'${p.c}',brand:''})">${t('cl')[p.c]}</a> › ${nm(p)}</div>
+<div class="pd"><div class="pimg"><span class="tag ${p.t==='oem'?'oem':''}">${p.t==='oem'?'OEM':t('aft')}</span>${IC[p.c]}</div><div>
+<div class="br" style="color:var(--mut)">${MK[p.b].n} · ${t('partno')}: ${p.pn}</div><h1>${nm(p)}</h1><div>${'★'.repeat(Math.round(p.r))} <small>${p.r}</small></div>
+<div class="big">${money(p.p)}${p.o?` <s style="font-size:18px;color:var(--mut);font-weight:400">${money(p.o)}</s>`:''}</div>
+<div class="box"><b>🔎 ${t('fh')}</b><div class="row" style="margin-top:8px"><select onchange="veh={make:this.value,model:'',year:''};render()" style="padding:10px;border:1px solid var(--line);border-radius:10px"><option value="">${t('make')}</option>${Object.keys(MK).map(k=>`<option value="${k}" ${veh.make===k?'selected':''}>${MK[k].n}</option>`).join('')}</select>
+<select ${veh.make?'':'disabled'} onchange="veh.model=this.value;render()" style="padding:10px;border:1px solid var(--line);border-radius:10px"><option value="">${t('model')}</option>${veh.make?Object.keys(MK[veh.make].m).map(m=>`<option ${veh.model===m?'selected':''}>${m}</option>`).join(''):''}</select></div>
+<div class="fit ${f===false?'no':''}" style="margin-top:10px;font-size:15px">${f===null?t('chk'):(f?t('fits'):t('nofit'))}</div></div>
+<div class="st ${p.s<8?'lo':'in'}" style="font-size:14px">● ${p.s<8?t('low')+' ('+p.s+')':t('instk')}</div>
+<div class="row" style="margin:16px 0"><div class="qty"><button onclick="qty=Math.max(1,qty-1);render()">−</button><span>${qty}</span><button onclick="qty++;render()">+</button></div><button class="btn" style="flex:1" onclick="addCart(${p.id},qty)">${t('addc')}</button><button class="btn g" onclick="addCart(${p.id},qty);go('cart')">${t('buy')}</button></div>
+<div class="box"><table class="sp"><tr><td>${t('partno')}</td><td>${p.pn}</td></tr><tr><td>${t('brand')}</td><td>${MK[p.b].n}</td></tr><tr><td>${t('cond')}</td><td>${p.t==='oem'?t('oem'):t('aft')}</td></tr><tr><td>${t('warr')}</td><td>${t('m12')}</td></tr><tr><td>${t('comp')}</td><td>${p.fit.map(x=>{const[a,b]=x.split(':');return MK[a].n+' '+b}).join('، ')}</td></tr></table></div></div></div>
+<div class="sh"><h2>${t('feat')}</h2></div><div class="pgrid">${P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,4).map(card).join('')}</div></div>`}
+function tot(){return cart.reduce((s,c)=>s+P.find(p=>p.id===c.id).p*c.n,0)}
+function sumBox(btn){const s=tot();return `<div class="sum"><div class="l"><span>${t('sub')}</span><span>${money(s)}</span></div><div class="l"><span>${t('ship')}</span><span>${t('free')}</span></div><div class="l t"><span>${t('tot')}</span><span>${money(s)}</span></div>${btn}</div>`}
+function steps(n){return `<div class="steps">${['s_cart','s_ship','s_pay','s_done'].map((k,i)=>`<div class="${i<=n?'d':''}">${i+1}. ${t(k)}</div>`).join('')}</div>`}
+function vCart(){if(!cart.length)return `<div class="wrap empty"><h2>🛒 ${t('empty')}</h2><br><a class="btn" onclick="go('list',{cat:'',brand:''})">${t('back')}</a></div>`;
+return `<div class="wrap">${steps(0)}<h2>${t('cart_t')}</h2><div class="cl"><div>${cart.map(c=>{const p=P.find(x=>x.id===c.id);return `<div class="item"><div class="pimg">${IC[p.c]}</div><div style="flex:1;min-width:140px"><b>${nm(p)}</b><br><small style="color:var(--mut)">${p.pn}</small><br><a style="color:var(--red);cursor:pointer;font-size:13px" onclick="cart=cart.filter(x=>x.id!==${p.id});save();render()">${t('rm')}</a></div><div class="qty"><button onclick="chg(${p.id},-1)">−</button><span>${c.n}</span><button onclick="chg(${p.id},1)">+</button></div><b>${money(p.p*c.n)}</b></div>`}).join('')}</div>${sumBox(`<button class="btn w" style="margin-top:12px" onclick="go('checkout')">${t('co')}</button>`)}</div></div>`}
+function chg(id,d){const c=cart.find(x=>x.id===id);c.n=Math.max(1,c.n+d);save();render()}
+function vCheckout(){return `<div class="wrap">${steps(2)}<h2>${t('c_t')}</h2><div class="cl"><div><div class="frm"><input placeholder="${t('name')}"><input placeholder="${t('phone')}"><select><option>${t('gov')}</option>${GOV[lang].map(g=>`<option>${g}</option>`).join('')}</select><input placeholder="${t('cat')||'—'}" style="display:none"><input class="full" placeholder="${t('addr')}"></div>
+<h3 style="margin:18px 0 4px">${t('pay')}</h3>${[1,2,3].map(i=>`<div class="opt ${payM===i?'on':''}" onclick="payM=${i};render()"><input type="radio" ${payM===i?'checked':''} style="accent-color:var(--red)"> ${t('p'+i)}</div>`).join('')}</div>${sumBox(`<button class="btn w" style="margin-top:12px" onclick="lastOrder='PH-'+(10000+Math.floor(Math.random()*89999));cart=[];save();go('done')">${t('place')}</button>`)}</div></div>`}
+function vDone(){return `<div class="wrap">${steps(3)}<div class="ok"><i>✓</i><h2>${t('ok_t')}</h2><p style="margin:8px 0 18px;color:var(--mut)">${t('ok_s')}: <b>${lastOrder}</b></p><a class="btn" onclick="go('track')">${t('ok_b')}</a></div></div>`}
+function vTrack(){const st=[['tr1','٢٣/١٢ 10:20','23/12 10:20'],['tr2','٢٣/١٢ 14:05','23/12 14:05'],['tr3','٢٤/١٢ 09:30','24/12 09:30'],['tr4','٢٤/١٢ 16:10','24/12 16:10'],['tr5','',''] ];
+return `<div class="wrap"><div class="crumb"><a onclick="go('home')">${t('home')}</a></div><h2 style="margin:10px 0">${t('tr_t')}</h2><div class="box row"><input value="${lastOrder}" placeholder="${t('tr_in')}" style="flex:1;padding:12px;border:1px solid var(--line);border-radius:10px;min-width:160px"><button class="btn">${t('tr_go')}</button></div>
+<div class="box" style="padding:24px">${st.map((s,i)=>`<div style="display:flex;gap:14px;padding-bottom:${i<4?22:0}px;position:relative"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:26px;height:26px;border-radius:50%;background:${i<4?'var(--ok)':'var(--line)'};color:#fff;display:grid;place-items:center;font-size:13px">${i<4?'✓':''}</div>${i<4?`<div style="width:3px;flex:1;background:${i<3?'var(--ok)':'var(--line)'}"></div>`:''}</div><div><b>${t(s[0])}</b><div style="font-size:13px;color:var(--mut)">${lang==='ar'?s[1]:s[2]}</div></div></div>`).join('')}</div></div>`}
+function render(keep){const l=L[lang];document.documentElement.lang=lang;document.documentElement.dir=l.dir;
+$('tb1').textContent=t('tb1');$('tb2').textContent=t('tb2');$('q').placeholder=t('search');$('sb').textContent=t('go');$('lg').textContent=t('lang');$('tk').textContent='📦 '+t('track');$('ct').textContent='🛒 '+t('cart');$('cc').textContent=cart.reduce((s,c)=>s+c.n,0);
+$('nav').innerHTML=Object.keys(IC).map(k=>`<a onclick="go('list',{cat:'${k}',brand:''})">${t('cl')[k]}</a>`).join('')+Object.keys(MK).map(k=>`<a onclick="go('list',{cat:'',brand:'${k}'})">${MK[k].n}</a>`).join('');
+$('app').innerHTML={home:vHome,list:vList,product:vProduct,cart:vCart,checkout:vCheckout,done:vDone,track:vTrack}[view]();
+$('ft').innerHTML=`<div><div class="logo" style="color:#fff;margin-bottom:10px"><i>⚙</i>PartsHub</div><p>${t('f1')}</p></div><div><h5>${t('f2')}</h5><p>${t('home')}</p><p>${t('cats')}</p><p>${t('track')}</p></div><div><h5>${t('f3')}</h5><p>0100 000 0000</p><p>support@example.com</p></div><div><h5>${t('f4')}</h5><p>Facebook</p><p>Instagram</p><p>WhatsApp</p></div>`;$('fn').textContent=t('fn');
+$('mn').innerHTML=`<a onclick="go('home')"><b>🏠</b>${t('home')}</a><a onclick="go('list',{cat:'',brand:''})"><b>🔧</b>${t('cats')}</a><a onclick="go('track')"><b>📦</b>${t('track')}</a><a onclick="go('cart')"><b>🛒</b>${t('cart')}</a>`;
+if(view==='list'&&window.innerWidth<900){const g=document.querySelector('.pgrid');if(g)g.style.gridTemplateColumns='repeat(2,1fr)'}}
+render();
+</script>
+</body>
+</html>
